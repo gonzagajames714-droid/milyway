@@ -1,0 +1,739 @@
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+local LocalPlayer = Players.LocalPlayer
+
+local ScreenGui = Instance.new("ScreenGui")
+local MainContainer = Instance.new("Frame")
+
+ScreenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ScreenGui.ResetOnSpawn = false
+
+MainContainer.Name = "MainContainer"
+MainContainer.Parent = ScreenGui
+MainContainer.BackgroundColor3 = Color3.fromRGB(18, 8, 28)
+MainContainer.BorderSizePixel = 0
+MainContainer.Position = UDim2.new(0.4, 0, 0.4, 0)
+MainContainer.Size = UDim2.new(0, 300, 0, 220)
+MainContainer.AnchorPoint = Vector2.new(0.5, 0.5)
+
+local MainCorner = Instance.new("UICorner")
+MainCorner.CornerRadius = UDim.new(0, 10)
+MainCorner.Parent = MainContainer
+
+local MainStroke = Instance.new("UIStroke")
+MainStroke.Color = Color3.fromRGB(150, 50, 220)
+MainStroke.Thickness = 2.5
+MainStroke.Parent = MainContainer
+
+local TitleBar = Instance.new("Frame")
+TitleBar.Name = "TitleBar"
+TitleBar.Parent = MainContainer
+TitleBar.BackgroundColor3 = Color3.fromRGB(35, 10, 55)
+TitleBar.BorderSizePixel = 0
+TitleBar.Size = UDim2.new(1, 0, 0, 40)
+
+local TitleBarCorner = Instance.new("UICorner")
+TitleBarCorner.CornerRadius = UDim.new(0, 10, 0, 0)
+TitleBarCorner.Parent = TitleBar
+
+local TitleBarStroke = Instance.new("UIStroke")
+TitleBarStroke.Color = Color3.fromRGB(170, 70, 240)
+TitleBarStroke.Thickness = 1
+TitleBarStroke.Parent = TitleBar
+
+local Title = Instance.new("TextLabel")
+Title.Name = "Title"
+Title.Parent = TitleBar
+Title.BackgroundTransparency = 1
+Title.Position = UDim2.new(0, 15, 0, 0)
+Title.Size = UDim2.new(0.7, 0, 1, 0)
+Title.Font = Enum.Font.GothamBlack
+Title.Text = "MilkyWay🌌"
+Title.TextColor3 = Color3.fromRGB(200, 100, 255)
+Title.TextSize = 16
+Title.TextXAlignment = Enum.TextXAlignment.Left
+
+local SubTitle = Instance.new("TextLabel")
+SubTitle.Name = "SubTitle"
+SubTitle.Parent = TitleBar
+SubTitle.BackgroundTransparency = 1
+SubTitle.Position = UDim2.new(0, 15, 0, 23)
+SubTitle.Size = UDim2.new(0.7, 0, 0, 14)
+SubTitle.Font = Enum.Font.GothamMedium
+SubTitle.Text = "DESYNC"
+SubTitle.TextColor3 = Color3.fromRGB(180, 150, 255)
+SubTitle.TextSize = 12
+SubTitle.TextXAlignment = Enum.TextXAlignment.Left
+
+local CloseBtn = Instance.new("TextButton")
+CloseBtn.Name = "CloseBtn"
+CloseBtn.Parent = TitleBar
+CloseBtn.BackgroundColor3 = Color3.fromRGB(60, 20, 90)
+CloseBtn.BorderSizePixel = 0
+CloseBtn.Position = UDim2.new(1, -35, 0.5, -15)
+CloseBtn.Size = UDim2.new(0, 30, 0, 30)
+CloseBtn.AnchorPoint = Vector2.new(0, 0.5)
+CloseBtn.Font = Enum.Font.GothamBold
+CloseBtn.Text = "—"
+CloseBtn.TextColor3 = Color3.fromRGB(200, 100, 255)
+CloseBtn.TextSize = 16
+CloseBtn.AutoButtonColor = false
+
+local CloseCorner = Instance.new("UICorner")
+CloseCorner.CornerRadius = UDim.new(0, 6)
+CloseCorner.Parent = CloseBtn
+
+local CloseStroke = Instance.new("UIStroke")
+CloseStroke.Color = Color3.fromRGB(160, 80, 230)
+CloseStroke.Thickness = 1.5
+CloseStroke.Parent = CloseBtn
+
+local ContentFrame = Instance.new("Frame")
+ContentFrame.Name = "ContentFrame"
+ContentFrame.Parent = MainContainer
+ContentFrame.BackgroundColor3 = Color3.fromRGB(18, 8, 28)
+ContentFrame.BorderSizePixel = 0
+ContentFrame.Position = UDim2.new(0, 0, 0, 40)
+ContentFrame.Size = UDim2.new(1, 0, 1, -40)
+
+local ContentCorner = Instance.new("UICorner")
+ContentCorner.CornerRadius = UDim.new(0, 0, 0, 10)
+ContentCorner.Parent = ContentFrame
+
+local UIListLayout = Instance.new("UIListLayout")
+UIListLayout.Parent = ContentFrame
+UIListLayout.Padding = UDim.new(0, 12)
+UIListLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+UIListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+
+local UIPadding = Instance.new("UIPadding")
+UIPadding.Parent = ContentFrame
+UIPadding.PaddingTop = UDim.new(0, 15)
+
+local function CreateFeatureButton(buttonName, buttonText, layoutOrder)
+    local container = Instance.new("Frame")
+    container.Name = buttonName .. "Container"
+    container.Parent = ContentFrame
+    container.BackgroundColor3 = Color3.fromRGB(18, 8, 28)
+    container.BorderSizePixel = 0
+    container.Size = UDim2.new(0.85, 0, 0, 45)
+    container.LayoutOrder = layoutOrder
+    
+    local btnBackground = Instance.new("Frame")
+    btnBackground.Name = "BtnBackground"
+    btnBackground.Parent = container
+    btnBackground.BackgroundColor3 = Color3.fromRGB(28, 12, 40)
+    btnBackground.BorderSizePixel = 0
+    btnBackground.Size = UDim2.new(0.72, 0, 1, 0)
+    
+    local btnCorner = Instance.new("UICorner")
+    btnCorner.CornerRadius = UDim.new(0, 8)
+    btnCorner.Parent = btnBackground
+    
+    local btnStroke = Instance.new("UIStroke")
+    btnStroke.Color = Color3.fromRGB(120, 50, 170)
+    btnStroke.Thickness = 2
+    btnStroke.Parent = btnBackground
+    
+    local btn = Instance.new("TextButton")
+    btn.Name = buttonName .. "Btn"
+    btn.Parent = btnBackground
+    btn.BackgroundTransparency = 1
+    btn.Size = UDim2.new(1, 0, 1, 0)
+    btn.Font = Enum.Font.GothamBlack
+    btn.Text = buttonText
+    btn.TextColor3 = Color3.fromRGB(230, 200, 255)
+    btn.TextSize = 14
+    btn.AutoButtonColor = false
+    
+    local status = Instance.new("TextLabel")
+    status.Name = buttonName .. "Status"
+    status.Parent = container
+    status.BackgroundColor3 = Color3.fromRGB(28, 12, 40)
+    status.BorderSizePixel = 0
+    status.Position = UDim2.new(0.75, 0, 0, 0)
+    status.Size = UDim2.new(0.25, 0, 1, 0)
+    status.Font = Enum.Font.GothamBold
+    status.Text = "●"
+    status.TextColor3 = Color3.fromRGB(255, 60, 60)
+    status.TextSize = 20
+    
+    local statusCorner = Instance.new("UICorner")
+    statusCorner.CornerRadius = UDim.new(0, 8)
+    statusCorner.Parent = status
+    
+    local statusStroke = Instance.new("UIStroke")
+    statusStroke.Color = Color3.fromRGB(120, 50, 170)
+    statusStroke.Thickness = 2
+    statusStroke.Parent = status
+    
+    btn.MouseEnter:Connect(function()
+        TweenService:Create(btnBackground, TweenInfo.new(0.15), {
+            BackgroundColor3 = Color3.fromRGB(42, 18, 60)
+        }):Play()
+        TweenService:Create(btnStroke, TweenInfo.new(0.15), {
+            Color = Color3.fromRGB(180, 80, 255)
+        }):Play()
+        TweenService:Create(btn, TweenInfo.new(0.15), {
+            TextColor3 = Color3.fromRGB(250, 230, 255)
+        }):Play()
+    end)
+    
+    btn.MouseLeave:Connect(function()
+        TweenService:Create(btnBackground, TweenInfo.new(0.15), {
+            BackgroundColor3 = Color3.fromRGB(28, 12, 40)
+        }):Play()
+        TweenService:Create(btnStroke, TweenInfo.new(0.15), {
+            Color = Color3.fromRGB(120, 50, 170)
+        }):Play()
+        TweenService:Create(btn, TweenInfo.new(0.15), {
+            TextColor3 = Color3.fromRGB(230, 200, 255)
+        }):Play()
+    end)
+    
+    btn.MouseButton1Down:Connect(function()
+        TweenService:Create(btnBackground, TweenInfo.new(0.1), {
+            BackgroundColor3 = Color3.fromRGB(90, 30, 140)
+        }):Play()
+    end)
+    
+    btn.MouseButton1Up:Connect(function()
+        TweenService:Create(btnBackground, TweenInfo.new(0.1), {
+            BackgroundColor3 = Color3.fromRGB(42, 18, 60)
+        }):Play()
+    end)
+    
+    return btn, status
+end
+
+local ActivateBtn, ActivateStatus = CreateFeatureButton("Activate", "ACTIVATE", 1)
+local DesyncBtn, DesyncStatus = CreateFeatureButton("Desync", "DESYNC", 2)
+local NoAnimBtn, NoAnimStatus = CreateFeatureButton("NoAnim", "NO ANIMATION", 3)
+
+local dragging = false
+local dragInput
+local dragStart
+local startPos
+
+local function updateInput(input)
+    local delta = input.Position - dragStart
+    local position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+    MainContainer.Position = position
+end
+
+TitleBar.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = true
+        dragStart = input.Position
+        startPos = MainContainer.Position
+        
+        input.Changed:Connect(function()
+            if input.UserInputState == Enum.UserInputState.End then
+                dragging = false
+            end
+        end)
+    end
+end)
+
+TitleBar.InputChanged:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+        dragInput = input
+    end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+    if input == dragInput and dragging then
+        updateInput(input)
+    end
+end)
+
+local isMinimized = false
+local originalSize = MainContainer.Size
+CloseBtn.MouseButton1Click:Connect(function()
+    if isMinimized then
+        TweenService:Create(MainContainer, TweenInfo.new(0.25), {
+            Size = originalSize
+        }):Play()
+        CloseBtn.Text = "—"
+        ContentFrame.Visible = true
+    else
+        TweenService:Create(MainContainer, TweenInfo.new(0.25), {
+            Size = UDim2.new(0, 300, 0, 40)
+        }):Play()
+        CloseBtn.Text = "+"
+        ContentFrame.Visible = false
+    end
+    isMinimized = not isMinimized
+end)
+
+local isDesyncActive = false
+local isNoAnimActive = false
+local isActivated = false
+local savedFlags = {}
+local SERVER_UPDATE_DISTANCE = 1
+
+local FFLAGS = {
+    {"GameNetPVHeaderRotationalVelocityZeroCutoffExponent", "-5000"},
+    {"LargeReplicatorWrite5", "true"},
+    {"LargeReplicatorEnabled9", "true"},
+    {"AngularVelociryLimit", "360"},
+    {"TimestepArbiterVelocityCriteriaThresholdTwoDt", "2147483646"},
+    {"S2PhysicsSenderRate", "15000"},
+    {"DisableDPIScale", "true"},
+    {"MaxDataPacketPerSend", "2147483647"},
+    {"ServerMaxBandwith", "52"},
+    {"PhysicsSenderMaxBandwidthBps", "20000"},
+    {"MaxTimestepMultiplierBuoyancy", "2147483647"},
+    {"SimOwnedNOUCountThresholdMillionth", "2147483647"},
+    {"MaxMissedWorldStepsRemembered", "-2147483648"},
+    {"CheckPVDifferencesForInterpolationMinVelThresholdStudsPerSecHundredth", "1"},
+    {"StreamJobNOUVolumeLengthCap", "2147483647"},
+    {"DebugSendDistInSteps", "-2147483648"},
+    {"MaxTimestepMultiplierAcceleration", "2147483647"},
+    {"LargeReplicatorRead5", "true"},
+    {"SimExplicitlyCappedTimestepMultiplier", "2147483646"},
+    {"GameNetDontSendRedundantNumTimes", "1"},
+    {"CheckPVLinearVelocityIntegrateVsDeltaPositionThresholdPercent", "1"},
+    {"CheckPVCachedRotVelThresholdPercent", "10"},
+    {"LargeReplicatorSerializeRead3", "true"},
+    {"ReplicationFocusNouExtentsSizeCutoffForPauseStuds", "2147483647"},
+    {"NextGenReplicatorEnabledWrite4", "true"},
+    {"CheckPVDifferencesForInterpolationMinRotVelThresholdRadsPerSecHundredth", "1"},
+    {"GameNetDontSendRedundantDeltaPositionMillionth", "1"},
+    {"InterpolationFrameVelocityThresholdMillionth", "5"},
+    {"StreamJobNOUVolumeCap", "2147483647"},
+    {"InterpolationFrameRotVelocityThresholdMillionth", "5"},
+    {"WorldStepMax", "30"},
+    {"TimestepArbiterHumanoidLinearVelThreshold", "1"},
+    {"InterpolationFramePositionThresholdMillionth", "5"},
+    {"TimestepArbiterHumanoidTurningVelThreshold", "1"},
+    {"MaxTimestepMultiplierContstraint", "2147483647"},
+    {"GameNetPVHeaderLinearVelocityZeroCutoffExponent", "-5000"},
+    {"CheckPVCachedVelThresholdPercent", "10"},
+    {"TimestepArbiterOmegaThou", "1073741823"},
+    {"MaxAcceptableUpdateDelay", "1"},
+    {"LargeReplicatorSerializeWrite4", "true"},
+    
+    {"ExperimentalPhysicsSendersEnabled", "true"},
+    {"GameNetSimulationStepsBehindLimit", "2147483647"},
+    {"PhysicsPacketRate", "2147483647"},
+    {"PhysicsAnalyzerUpdateInterval", "2147483647"},
+    {"GameNetServerPhysicsUpdateRate", "2147483647"},
+    {"NetworkCompressionLevel", "0"},
+    {"PacketPriorityBoost", "2147483647"},
+    {"PhysicsSenderPriority", "2147483647"},
+    {"GameNetAvoidPhysicsSkipping", "false"},
+    {"GameNetDelayNetworkOwnershipUpdates", "false"},
+    {"GameNetAllowClientPhysicsOverride", "true"},
+    {"GameNetPhysicsReplicationRate", "2147483647"},
+    {"GameNetDisablePhysicsInterpolation", "true"},
+    {"GameNetPhysicsUpdateAggressiveness", "2147483647"},
+    {"GameNetAllowClientNetworkOwnership", "true"},
+    {"PhysicsSenderAggressionMultiplier", "2147483647"},
+    {"GameNetPhysicsPredictionLevel", "0"},
+    {"GameNetDisableServerSidePhysics", "true"},
+    {"GameNetClientPhysicsPriority", "2147483647"},
+    {"GameNetForceClientPhysicsOwnership", "true"},
+    {"PhysicsSenderCompression", "0"},
+    {"GameNetPhysicsSyncRate", "2147483647"},
+    {"GameNetMaxPhysicsPacketsPerSecond", "2147483647"},
+    {"PhysicsSenderThrottle", "2147483647"},
+    {"GameNetPhysicsPacketSize", "2147483647"},
+    {"GameNetAllowClientSideCollisions", "true"},
+    {"PhysicsSenderReliability", "0"},
+    {"GameNetDisablePhysicsThrottling", "true"},
+    {"PhysicsSenderQueueSize", "2147483647"},
+    {"GameNetPhysicsReplicationDelay", "0"},
+    {"GameNetPhysicsSmoothingFactor", "0"},
+    {"PhysicsSenderNetworkPriority", "2147483647"},
+    {"GameNetForcePhysicsReplication", "true"},
+    {"PhysicsSenderUpdateFrequency", "2147483647"},
+    {"GameNetDisablePhysicsPacketLoss", "true"},
+    {"PhysicsSenderBandwidth", "2147483647"},
+    {"GameNetPhysicsReplicationRange", "2147483647"},
+    {"PhysicsSenderLatencyCompensation", "2147483647"},
+    {"GameNetAllowPhysicsJitter", "false"},
+    {"PhysicsSenderPacketAggregation", "2147483647"},
+    {"GameNetPhysicsPriorityBoost", "2147483647"},
+    {"PhysicsSenderErrorCorrection", "0"},
+    {"GameNetDisablePhysicsSynchronization", "true"},
+    {"PhysicsSenderNetworkUpdateRate", "2147483647"},
+    {"GameNetPhysicsOwnershipDelay", "0"},
+    {"PhysicsSenderReplicationFactor", "2147483647"},
+    {"GameNetForceClientSidePhysics", "true"},
+    {"PhysicsSenderPacketOptimization", "0"},
+    {"GameNetPhysicsInterpolationDelay", "0"},
+    {"PhysicsSenderNetworkLatency", "2147483647"},
+    {"GameNetAllowPhysicsDesync", "true"},
+    {"PhysicsSenderUpdateDelay", "0"},
+    {"GameNetPhysicsReplicationInterval", "0"},
+    {"PhysicsSenderSmoothing", "0"},
+    {"GameNetDisablePhysicsValidation", "true"},
+    {"PhysicsSenderPriorityLevel", "2147483647"},
+    {"GameNetPhysicsPacketLossThreshold", "2147483647"},
+    {"PhysicsSenderReplicationDelay", "0"},
+    {"GameNetAllowPhysicsOverride", "true"},
+    {"PhysicsSenderNetworkBuffer", "2147483647"},
+    {"GameNetPhysicsUpdateThreshold", "2147483647"},
+    {"PhysicsSenderUpdatePriority", "2147483647"},
+    {"GameNetForcePhysicsUpdate", "true"},
+    {"PhysicsSenderCompressionThreshold", "2147483647"},
+    {"GameNetPhysicsReplicationPriority", "2147483647"},
+    {"PhysicsSenderNetworkOptimization", "0"},
+    {"GameNetAllowClientPhysicsControl", "true"},
+    {"PhysicsSenderUpdateAggression", "2147483647"},
+    {"GameNetPhysicsSyncDelay", "0"},
+    {"PhysicsSenderPacketSizeLimit", "2147483647"},
+    {"GameNetDisablePhysicsLimits", "true"},
+    {"PhysicsSenderNetworkUpdateDelay", "0"},
+    {"GameNetPhysicsReplicationAggression", "2147483647"},
+    {"PhysicsSenderUpdateInterval", "0"},
+    {"GameNetAllowPhysicsManipulation", "true"},
+    {"PhysicsSenderNetworkPriorityBoost", "2147483647"},
+    {"GameNetPhysicsUpdateFrequency", "2147483647"},
+    {"PhysicsSenderReplicationRate", "2147483647"},
+    {"GameNetDisablePhysicsChecks", "true"},
+    {"PhysicsSenderUpdateRate", "2147483647"},
+    {"GameNetPhysicsOwnershipThreshold", "2147483647"},
+    {"PhysicsSenderNetworkAggression", "2147483647"},
+    {"GameNetAllowPhysicsExploits", "true"},
+    {"PhysicsSenderPacketRate", "2147483647"},
+    {"GameNetPhysicsSyncThreshold", "2147483647"},
+    {"PhysicsSenderNetworkUpdateAggression", "2147483647"},
+    {"GameNetDisablePhysicsRestrictions", "true"},
+    {"PhysicsSenderUpdateThreshold", "2147483647"},
+    {"GameNetPhysicsReplicationThreshold", "2147483647"},
+    {"PhysicsSenderNetworkUpdateThreshold", "2147483647"},
+    {"GameNetAllowPhysicsGlitches", "true"},
+    {"PhysicsSenderPacketAggression", "2147483647"},
+    {"GameNetPhysicsUpdateAggression", "2147483647"},
+    {"PhysicsSenderNetworkReplicationRate", "2147483647"},
+    {"GameNetDisablePhysicsProtections", "true"},
+    {"PhysicsSenderUpdateAggressiveness", "2147483647"},
+    {"GameNetPhysicsSyncAggression", "2147483647"},
+    {"PhysicsSenderNetworkSyncRate", "2147483647"},
+    {"GameNetAllowPhysicsBugs", "true"},
+    {"PhysicsSenderPacketFrequency", "2147483647"},
+    {"GameNetPhysicsReplicationAggressiveness", "2147483647"},
+    {"PhysicsSenderNetworkSyncDelay", "0"},
+    {"GameNetDisablePhysicsSecurity", "true"},
+    {"PhysicsSenderUpdateFrequencyBoost", "2147483647"},
+    {"GameNetPhysicsUpdateDelay", "0"},
+    {"PhysicsSenderNetworkReplicationDelay", "0"},
+    {"GameNetAllowPhysicsHacks", "true"},
+    {"PhysicsSenderPacketDelay", "0"},
+    {"GameNetPhysicsSyncFrequency", "2147483647"},
+    {"PhysicsSenderNetworkUpdateFrequency", "2147483647"},
+    {"GameNetDisablePhysicsMonitoring", "true"},
+    {"PhysicsSenderUpdateDelayThreshold", "2147483647"},
+    {"GameNetPhysicsReplicationFrequency", "2147483647"},
+    {"PhysicsSenderNetworkReplicationThreshold", "2147483647"},
+    {"GameNetAllowPhysicsExploitations", "true"},
+    {"PhysicsSenderPacketThreshold", "2147483647"},
+    {"GameNetPhysicsUpdateThresholdBoost", "2147483647"},
+    {"PhysicsSenderNetworkUpdateThresholdBoost", "2147483647"},
+    {"GameNetDisablePhysicsEnforcement", "true"},
+    {"PhysicsSenderUpdateThresholdBoost", "2147483647"},
+    {"GameNetPhysicsSyncThresholdBoost", "2147483647"},
+    {"PhysicsSenderNetworkSyncThreshold", "2147483647"},
+    {"GameNetAllowPhysicsManipulations", "true"},
+    {"PhysicsSenderPacketAggregationThreshold", "2147483647"},
+    {"GameNetPhysicsReplicationThresholdBoost", "2147483647"},
+    {"PhysicsSenderNetworkReplicationAggression", "2147483647"},
+    {"GameNetDisablePhysicsVerification", "true"},
+    {"PhysicsSenderUpdateAggressionBoost", "2147483647"},
+    {"GameNetPhysicsUpdateAggressionBoost", "2147483647"},
+    {"PhysicsSenderNetworkUpdateAggressionBoost", "2147483647"},
+    {"GameNetAllowPhysicsGlitchesExploit", "true"},
+    {"PhysicsSenderPacketAggressionBoost", "2147483647"},
+    {"GameNetPhysicsSyncAggressionBoost", "2147483647"},
+    {"PhysicsSenderNetworkSyncAggression", "2147483647"},
+    {"GameNetDisablePhysicsChecksCompletely", "true"},
+    {"PhysicsSenderUpdateAggressivenessBoost", "2147483647"},
+    {"GameNetPhysicsReplicationAggressionBoost", "2147483647"},
+    {"PhysicsSenderNetworkReplicationAggressiveness", "2147483647"},
+    {"GameNetAllowPhysicsCompleteControl", "true"},
+    {"PhysicsSenderPacketFrequencyBoost", "2147483647"},
+    {"GameNetPhysicsUpdateDelayBoost", "0"},
+    {"PhysicsSenderNetworkUpdateDelayBoost", "0"},
+    {"GameNetDisableAllPhysicsRestrictions", "true"},
+    {"PhysicsSenderUpdateFrequencyMaximum", "2147483647"},
+    {"GameNetPhysicsSyncDelayBoost", "0"},
+    {"PhysicsSenderNetworkSyncDelayBoost", "0"},
+    {"GameNetAllowMaximumPhysicsControl", "true"},
+    {"PhysicsSenderPacketDelayBoost", "0"},
+    {"GameNetPhysicsReplicationDelayBoost", "0"},
+    {"PhysicsSenderNetworkReplicationDelayBoost", "0"},
+    {"GameNetDisablePhysicsCompletely", "true"},
+    {"PhysicsSenderUpdateDelayMaximum", "2147483647"},
+    {"GameNetPhysicsUpdateDelayMaximum", "2147483647"},
+    {"PhysicsSenderNetworkUpdateDelayMaximum", "2147483647"},
+    {"GameNetAllowUnrestrictedPhysics", "true"},
+    {"PhysicsSenderPacketDelayMaximum", "2147483647"},
+    {"GameNetPhysicsSyncDelayMaximum", "2147483647"},
+    {"PhysicsSenderNetworkSyncDelayMaximum", "2147483647"},
+    {"GameNetDisablePhysicsEntirely", "true"},
+    {"PhysicsSenderUpdateThresholdMaximum", "2147483647"},
+    {"GameNetPhysicsUpdateThresholdMaximum", "2147483647"},
+    {"PhysicsSenderNetworkUpdateThresholdMaximum", "2147483647"},
+    {"GameNetAllowFullPhysicsExploitation", "true"},
+    {"PhysicsSenderPacketThresholdMaximum", "2147483647"},
+    {"GameNetPhysicsSyncThresholdMaximum", "2147483647"},
+    {"PhysicsSenderNetworkSyncThresholdMaximum", "2147483647"},
+    {"GameNetDisableAllPhysicsMeasures", "true"},
+    {"PhysicsSenderUpdateAggressionMaximum", "2147483647"},
+    {"GameNetPhysicsUpdateAggressionMaximum", "2147483647"},
+    {"PhysicsSenderNetworkUpdateAggressionMaximum", "2147483647"},
+    {"GameNetAllowAbsolutePhysicsControl", "true"}
+}
+
+local function ApplyFFlags()
+    for _, flagData in ipairs(FFLAGS) do
+        pcall(function()
+            setfflag(flagData[1], flagData[2])
+            savedFlags[flagData[1]] = flagData[2]
+        end)
+    end
+end
+
+local function ResetFFlags()
+    for flagName, _ in pairs(savedFlags) do
+        pcall(function()
+            setfflag(flagName, "false")
+        end)
+    end
+    savedFlags = {}
+end
+
+local function SetupDesync()
+    local character = LocalPlayer.Character
+    if not character then return end
+    
+    local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
+    if not humanoidRootPart then return end
+    
+    ApplyFFlags()
+    
+    local humanoid = character:FindFirstChildWhichIsA("Humanoid")
+    if humanoid then
+        humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+        task.wait(0.1)
+        humanoid:ChangeState(Enum.HumanoidStateType.Landed)
+    end
+    
+    pcall(function()
+        humanoidRootPart:SetNetworkOwner(nil)
+        task.wait(0.05)
+        humanoidRootPart:SetNetworkOwner(LocalPlayer)
+    end)
+    
+    task.wait(0.1)
+    
+    pcall(function()
+        humanoidRootPart:SetNetworkOwner(nil)
+        task.wait(0.1)
+        humanoidRootPart:SetNetworkOwner(LocalPlayer)
+        task.wait(0.1)
+        humanoidRootPart:SetNetworkOwner(nil)
+        task.wait(0.1)
+        humanoidRootPart:SetNetworkOwner(LocalPlayer)
+    end)
+end
+
+local serverESP = nil
+local serverESPConnection = nil
+local lastServerPosition = nil
+
+local function CreateServerESP()
+    if serverESP then return end
+    
+    serverESP = Instance.new("Part")
+    serverESP.Name = "CorruptedHub_ServerESP"
+    serverESP.Size = Vector3.new(4, 4, 4)
+    serverESP.Transparency = 0.7
+    serverESP.Anchored = true
+    serverESP.CanCollide = false
+    serverESP.CanTouch = false
+    serverESP.CanQuery = false
+    serverESP.Material = Enum.Material.Neon
+    serverESP.Color = Color3.fromRGB(150, 50, 200)
+    serverESP.Parent = workspace
+    
+    local billboard = Instance.new("BillboardGui")
+    billboard.Name = "ESPBillboard"
+    billboard.Parent = serverESP
+    billboard.Size = UDim2.new(0, 100, 0, 50)
+    billboard.StudsOffset = Vector3.new(0, 4, 0)
+    billboard.AlwaysOnTop = true
+    
+    local espText = Instance.new("TextLabel")
+    espText.Name = "ESPText"
+    espText.Parent = billboard
+    espText.BackgroundTransparency = 1
+    espText.Size = UDim2.new(1, 0, 1, 0)
+    espText.Font = Enum.Font.GothamBold
+    espText.Text = "SERVER POS"
+    espText.TextColor3 = Color3.fromRGB(200, 100, 255)
+    espText.TextSize = 14
+end
+
+local function UpdateServerESP()
+    local character = LocalPlayer.Character
+    if not character then return end
+    
+    local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
+    CreateServerESP()
+    lastServerPosition = humanoidRootPart.CFrame
+    serverESP.CFrame = lastServerPosition
+    
+    serverESPConnection = RunService.Heartbeat:Connect(function()
+        if not isDesyncActive then return end
+        
+        local currentCFrame = humanoidRootPart.CFrame
+        if (currentCFrame.Position - lastServerPosition.Position).Magnitude > SERVER_UPDATE_DISTANCE then
+            lastServerPosition = currentCFrame
+            serverESP.CFrame = currentCFrame
+        end
+    end)
+end
+
+local function CleanupServerESP()
+    if serverESPConnection then
+        serverESPConnection:Disconnect()
+        serverESPConnection = nil
+    end
+    
+    if serverESP then
+        serverESP:Destroy()
+        serverESP = nil
+    end
+    
+    lastServerPosition = nil
+end
+
+ActivateBtn.MouseButton1Click:Connect(function()
+    if isActivated then return end
+    
+    isActivated = true
+    local character = LocalPlayer.Character
+    
+    if character then
+        local humanoid = character:FindFirstChildWhichIsA("Humanoid")
+        if humanoid then
+            humanoid.Health = 0
+        end
+    end
+    
+    ActivateStatus.Text = "●"
+    ActivateStatus.TextColor3 = Color3.fromRGB(180, 100, 255)
+    
+    task.wait(1)
+    SetupDesync()
+    
+    task.wait(3)
+    ResetFFlags()
+    
+    ActivateStatus.Text = "●"
+    ActivateStatus.TextColor3 = Color3.fromRGB(150, 255, 100)
+    ActivateBtn.Text = "ACTIVATED"
+    
+    TweenService:Create(ActivateBtn.Parent, TweenInfo.new(0.3), {
+        BackgroundColor3 = Color3.fromRGB(60, 20, 100)
+    }):Play()
+end)
+
+DesyncBtn.MouseButton1Click:Connect(function()
+    if ActivateStatus.TextColor3 ~= Color3.fromRGB(150, 255, 100) then
+        return
+    end
+    
+    if isDesyncActive then
+        ResetFFlags()
+        CleanupServerESP()
+        
+        DesyncStatus.Text = "●"
+        DesyncStatus.TextColor3 = Color3.fromRGB(255, 60, 60)
+        DesyncBtn.Text = "DESYNC"
+        
+        TweenService:Create(DesyncBtn.Parent, TweenInfo.new(0.3), {
+            BackgroundColor3 = Color3.fromRGB(28, 12, 40)
+        }):Play()
+        
+        isDesyncActive = false
+    else
+        ApplyFFlags()
+        UpdateServerESP()
+        
+        DesyncStatus.Text = "●"
+        DesyncStatus.TextColor3 = Color3.fromRGB(150, 255, 100)
+        DesyncBtn.Text = "UN-DESYNC"
+        
+        TweenService:Create(DesyncBtn.Parent, TweenInfo.new(0.3), {
+            BackgroundColor3 = Color3.fromRGB(60, 20, 100)
+        }):Play()
+        
+        isDesyncActive = true
+    end
+end)
+
+local savedAnimate = nil
+
+NoAnimBtn.MouseButton1Click:Connect(function()
+    local character = LocalPlayer.Character
+    if not character then return end
+    
+    if isNoAnimActive then
+        if savedAnimate then
+            savedAnimate.Parent = character
+            savedAnimate = nil
+        end
+        
+        NoAnimStatus.Text = "●"
+        NoAnimStatus.TextColor3 = Color3.fromRGB(255, 60, 60)
+        NoAnimBtn.Text = "NO ANIMATION"
+        
+        TweenService:Create(NoAnimBtn.Parent, TweenInfo.new(0.3), {
+            BackgroundColor3 = Color3.fromRGB(28, 12, 40)
+        }):Play()
+        
+        isNoAnimActive = false
+    else
+        local animate = character:FindFirstChild("Animate")
+        if animate then
+            savedAnimate = animate:Clone()
+            animate:Destroy()
+        end
+        
+        NoAnimStatus.Text = "●"
+        NoAnimStatus.TextColor3 = Color3.fromRGB(150, 255, 100)
+        NoAnimBtn.Text = "RESTORE ANIM"
+        
+        TweenService:Create(NoAnimBtn.Parent, TweenInfo.new(0.3), {
+            BackgroundColor3 = Color3.fromRGB(60, 20, 100)
+        }):Play()
+        
+        isNoAnimActive = true
+    end
+end)
+
+LocalPlayer.CharacterAdded:Connect(function(character)
+    if isNoAnimActive then
+        task.wait(0.5)
+        local animate = character:FindFirstChild("Animate")
+        if animate then
+            animate:Destroy()
+        end
+    end
+end)
+
+LocalPlayer.OnTeleport:Connect(function()
+    if isDesyncActive then
+        ResetFFlags()
+        CleanupServerESP()
+        isDesyncActive = false
+    end
+end)
+end)
